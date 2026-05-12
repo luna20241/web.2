@@ -30,6 +30,11 @@ Route::middleware('auth')->group(function () {
     // edit
     Route::get('/books/{id}', [BookController::class, 'edit'])->name('books.edit');
     Route::patch('/books/{id}', [BookController::class, 'update'])->name('books.update');
+
+
+    //detele 
+    Route::delete('/books/{id}', [BukuController::class, 'destroy'])->name('buku.destroy');
+    Route::resource('books', BukuController::class);
 });
 
 require __DIR__.'/auth.php';
